@@ -1,0 +1,31 @@
+{
+    "flutter": {
+        "platforms": {
+            "android": {
+                "default": {
+                    "projectId": "hackathon-20260110-90d2c",
+                    "appId": "1:456967427880:android:7028a3ef8f3a555be9621d",
+                    "fileOutput": "android/app/google-services.json"
+                }
+            },
+            "ios": {
+                "default": {
+                    "projectId": "hackathon-20260110-90d2c",
+                    "appId": "1:456967427880:ios:f83298430168a8c3e9621d",
+                    "uploadDebugSymbols": true,
+                    "fileOutput": "ios/Runner/GoogleService-Info.plist"
+                }
+            },
+            "dart": {
+                "lib/firebase_options.dart": {
+                    "projectId": "hackathon-20260110-90d2c",
+                    "configurations": {
+                        "android": "1:456967427880:android:7028a3ef8f3a555be9621d",
+                        "ios": "1:456967427880:ios:f83298430168a8c3e9621d",
+                        "web": "1:456967427880:web:f0c3da6fd5f955cce9621d"
+                    }
+                }
+            }
+        }
+    }
+}

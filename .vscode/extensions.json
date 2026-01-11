@@ -1,0 +1,10 @@
+{
+  "recommendations": [
+    "usernamehw.errorlens",
+    "Anthropic.claude-code",
+    "Dart-Code.dart-code",
+    "oscarcs.dart-syntax-highlighting-only",
+    "Dart-Code.flutter",
+    "eamodio.gitlens"
+  ]
+}

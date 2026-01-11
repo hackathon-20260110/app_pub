@@ -1,0 +1,44 @@
+[tools]
+flutter="3.38.5-stable"
+ruby="3.3.10"
+kotlin = "2.3.0"
+
+[tasks.doctor]
+description = "（flutter doctorと同じ）環境構築ができているかを検証する"
+run = "flutter doctor"
+
+[tasks."run:dev"]
+description = "開発環境での実行"
+run = "flutter run --dart-define-from-file=scripts/flavor/dev.json"
+
+[tasks."run:stg"]
+description = "ステージング環境での実行"
+run = "flutter run --dart-define-from-file=scripts/flavor/stg.json"
+
+[tasks."run:prd"]
+description = "本番環境での実行"
+run = "flutter run --dart-define-from-file=scripts/flavor/prd.json"
+
+[tasks.gen]
+description = "build_runnerを利用した静的コード生成"
+run = "dart  run build_runner build --delete-conflicting-outputs"
+
+[tasks.lint]
+description = "コードの静的解析"
+run = """
+dart format ./lib
+flutter analyze ./lib
+"""
+
+[tasks.firebase_deps]
+description = "firebase関連パッケージを導入する"
+run = "./scripts/install_firebase_deps.sh"
+
+[tasks.clean]
+description = "プロジェクトのビルドファイルやキャッシュなどをクリーンアップする"
+run = '''
+flutter clean
+rm -rf build/
+rm -rf ios/Pods/ Podfile.lock ios/.symlinks/
+rm -rf macos/Pods/ Podfile.lock macos/.symlinks/
+'''

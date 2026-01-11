@@ -1,0 +1,33 @@
+name: Flutter CI/CD Pipeline
+
+on:
+    push:
+        branches:
+            - main
+    pull_request:
+        branches:
+            - main
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v4
+            - name: Set up Flutter
+              uses: subosito/flutter-action@v2
+              with:
+                  flutter-version: 3.38.5
+                  channel: stable
+                  cache: true
+            - name: Decode firebase_options.dart
+              run: echo "${{ secrets.FIREBASE_OPTIONS_DART }}" | base64 -d > lib/firebase_options.dart
+
+            - name: Install dependencies
+              run: flutter pub get
+
+            - name: Lint
+              run: flutter analyze
+
+            - name: Format
+              run: dart format --output=none --set-exit-if-changed lib
